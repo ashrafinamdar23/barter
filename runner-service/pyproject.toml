@@ -1,0 +1,23 @@
+[project]
+name = "runner-service"
+version = "0.0.1"
+description = "Workflow runner microservice (executes file-processing workflows)"
+requires-python = ">=3.12,<3.13"
+authors = [
+  { name = "mscoe", email = "noc@example.com" }
+]
+
+# We'll keep deps minimal for now:
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+  "pyyaml>=6.0",        # for runner_config.yaml
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["runner*"]
